@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arbuz Premium - Эксклюзивные арбузы 2025</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary-color: #2e8b57;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ff6b6b;
+            --text-color: #333;
+            --light-text: #fff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-color), #3cb371);
+            color: var(--light-text);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1589985270826-4b7fe135a9c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            color: var(--light-text);
+            padding: 6rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--light-text);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .product-card {
+            background-color: var(--light-text);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .order-section {
+            background-color: var(--secondary-color);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .order-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .order-step {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--light-text);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🍉</span>
+                    <span>Arbuz Premium</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#products">Сорта</a></li>
+                        <li><a href="#order">Как заказать</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Эксклюзивные арбузы 2025 года</h1>
+            <p>Сочные, сладкие и невероятно вкусные арбузы с доставкой прямо к вашему столу</p>
+            <a href="#products" class="btn">Выбрать арбуз</a>
+        </div>
+    </section>
+    
+    <section id="products" class="container">
+        <h2 class="section-title">Наша коллекция</h2>
+        <div class="products">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.ibb.co/p6LN5xNR/2b64d362838584313c6c4b320e43c986.jpg" alt="Классический арбуз">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Классический красный</h3>
+                    <p class="product-description">Идеально сладкий с хрустящей текстурой. Выращен в экологически чистых условиях.</p>
+                    <p class="product-price">$29.99</p>
+                    <a href="#" class="btn">В корзину</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.ibb.co/jj376SJ/arbuz-bessemyannyy-zheltyy-eloy-batterkapp-3-sht.jpg" alt="Желтый арбуз">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Экзотический желтый</h3>
+                    <p class="product-description">Необычный сорт с желтой мякотью и медовым вкусом. Ограниченная партия.</p>
+                    <p class="product-price">$39.99</p>
+                    <a href="#" class="btn">В корзину</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1571575173700-afb9492e6a50?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Мини арбуз">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Мини-арбуз "Кармен"</h3>
+                    <p class="product-description">Компактный размер, но насыщенный вкус. Идеально для одного человека.</p>
+                    <p class="product-price">$19.99</p>
+                    <a href="#" class="btn">В корзину</a>
+                </div>
+            </div>
+            
+            
+            </div>
+        </div>
+    </section>
+    
+    <section id="order" class="order-section">
+        <div class="container">
+            <h2 class="section-title">Как заказать</h2>
+            <div class="order-steps">
+                <div class="order-step">
+                    <div class="step-number">1</div>
+                    <h3>Выберите арбуз</h3>
+                    <p>Выберите понравившийся сорт из нашей коллекции</p>
+                </div>
+                
+                <div class="order-step">
+                    <div class="step-number">2</div>
+                    <h3>Оформите заказ</h3>
+                    <p>Добавьте выбранный арбуз в корзину и заполните форму заказа</p>
+                </div>
+                
+                <div class="order-step">
+                    <div class="step-number">3</div>
+                    <h3>Получите доставку</h3>
+                    <p>Мы доставим ваш арбуз в течение 24 часов специальным транспортом</p>
+                </div>
+                
+                <div class="order-step">
+                    <div class="step-number">4</div>
+                    <h3>Наслаждайтесь</h3>
+                    <p>Наслаждайтесь свежайшим и сочным арбузом премиум-качества</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Arbuz Premium © 2025</div>
+                <p>арбузы</p>
+                <p class="copyright"></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
